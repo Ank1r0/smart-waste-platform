@@ -3,23 +3,23 @@
 The build plan, step by step. Each **step** becomes one **Jira epic**. Each **checkbox** becomes one **Jira task**.
 The details (data model, messages, storage, API) live in [SPEC.md](SPEC.md).
 
-Status: draft, 2026-12-10. Once the Jira board exists, Jira tracks the status and this file keeps the plan.
+Status: in progress, last updated 2026-12-11. Once the Jira board exists, Jira tracks the status and this file keeps the plan.
 
 ---
 
 ## Overview
 
-| Step | What | Why here | Target |
-|---|---|---|---|
-| 0 | Spec | Everything depends on it | Thu 10 Dec |
-| 1 | Data generator | The core of the problem. The tests use it too | Thu 10 Dec |
-| 2 | Thin end-to-end version | Proves the pieces connect | Fri 11 Dec |
-| 3 | Correct ingestion | The heart of the KGN job. Spend the most time here | Sat 12 Dec |
-| 4 | Monitoring | "Monitoraggio dei servizi" in the ad | Sun 13 Dec (minimal), rest later |
-| 5 | Tariff job | Billing correctness + SQL | Sun 13 Dec |
-| 6 | Complete the API | "Programmazione backend" | After the interview |
-| 7 | Charts | Last, least important for KGN | After the interview |
-| 8 | Cloud deploy | Real-world setup on GCP | Later |
+| Step | What | Why here | Target | Status |
+|---|---|---|---|---|
+| 0 | Spec | Everything depends on it | Thu 10 Dec | ✅ Done |
+| 1 | Data generator | The core of the problem. The tests use it too | Thu 10 Dec | 🔄 In progress, about 1 day behind |
+| 2 | Thin end-to-end version | Proves the pieces connect | Fri 11 Dec | ⏳ Not started |
+| 3 | Correct ingestion | The heart of the KGN job. Spend the most time here | Sat 12 Dec | ⏳ Not started |
+| 4 | Monitoring | "Monitoraggio dei servizi" in the ad | Sun 13 Dec (minimal), rest later | ⏳ Not started |
+| 5 | Tariff job | Billing correctness + SQL | Sun 13 Dec | ⏳ Not started |
+| 6 | Complete the API | "Programmazione backend" | After the interview | ⏳ Not started |
+| 7 | Charts | Last, least important for KGN | After the interview | ⏳ Not started |
+| 8 | Cloud deploy | Real-world setup on GCP | Later | ⏳ Not started |
 
 Mon 14 Dec: README, architecture diagram, push to GitHub, update the CV.
 Tue 15 Dec onward: buffer and interview practice.
@@ -34,13 +34,16 @@ Tue 15 Dec onward: buffer and interview practice.
 
 **Done when:** no open questions are left. The spec goes into git with the first commit of step 1.
 
-## Step 1 — Data generator
+## Step 1 — Data generator 🔄 in progress
 
 Plain Python, no MQTT yet.
 
-- [ ] Repo skeleton: git, private GitHub repo, `pyproject.toml`, `.gitignore`, `.env.example`; first commit includes the spec and docs
-- [ ] Tools: ruff, mypy, pytest
-- [ ] CI: GitHub Actions runs lint, type check and tests on every push and pull request
+- [x] Repo skeleton: git, **public** GitHub repo (`Ank1r0/smart-waste-platform`), `.gitignore`; first commit includes the spec and docs
+- [x] Python project with uv: `pyproject.toml`, `uv.lock`, Python 3.13, `src/smart_waste_platform/`
+- [ ] Commit and push the Python setup
+- [x] Tools: ruff and pytest work locally (run tests with `uv run python -m pytest`); mypy is installed
+  - Windows Smart App Control blocks mypy on this laptop, so mypy runs only in CI
+- [ ] CI: GitHub Actions runs lint, type check and tests on every push and pull request. Add it after the first test exists, because pytest fails when there are no tests
 - [ ] Fake town: households (sizes calibrated on Sandrigo), cards, bins by type (volume limiters and press containers)
 - [ ] Non-domestic users: Sandrigo's 23 categories with real counts and areas; containers and emptyings estimated
 - [ ] Habits: how often each household size uses each waste type
@@ -55,7 +58,7 @@ Plain Python, no MQTT yet.
 
 - [ ] Docker Compose: Mosquitto + MongoDB
 - [ ] MongoDB set up like the cloud: single-server replica set, password on, pinned version
-- [ ] All settings from the environment (`MONGODB_URI`, `MQTT_HOST`, …), never in code
+- [ ] All settings from the environment (`MONGODB_URI`, `MQTT_HOST`, …), never in code; `.env.example` lists them (moved here from step 1, which has no settings yet)
 - [ ] Simulator publishes generator events to the MQTT topics in SPEC §6
 - [ ] Ingest service subscribes and saves every message to `raw_messages`
 - [ ] FastAPI: `GET /health`, `GET /devices/{id}/dropoffs`
