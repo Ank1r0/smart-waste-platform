@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "pydantic>=2.14.4",
+    "tzdata>=2026.6",
 ]
 
 [project.scripts]
@@ -24,6 +25,9 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.7",
 ]
+
+[tool.ruff]
+line-length = 100
 
 [tool.ruff.lint]
 
